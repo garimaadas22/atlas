@@ -6,6 +6,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <iostream>
 #include <memory>
 #include <relacy/relacy.hpp>
 #include <vector>
@@ -118,7 +119,10 @@ struct Reuse : Base<Reuse, 2, 3> {
 template <class T>
 bool run(const char* n, const char* mode, unsigned long long k) {
   rl::test_params p;
-  std::ostringstream os;
+  // Not a string stream: Relacy replaces operator new, so a buffer that grows
+  // during the simulation cannot be freed after it. Set TRACE to see the trace.
+  std::ostream silent(nullptr);
+  std::ostream& os = getenv("TRACE") ? std::cout : silent;
   p.output_stream = &os;
   p.progress_stream = &os;
   if (!strcmp(mode, "full"))
@@ -133,8 +137,6 @@ bool run(const char* n, const char* mode, unsigned long long k) {
   bool ok = rl::simulate<T>(p);
   printf("%s %s %s: %s executions=%llu\n", n, mode, k ? std::to_string(k).c_str() : "",
          ok ? "ok" : rl::test_result_str(p.test_result), (unsigned long long)p.stop_iteration);
-  if (!ok && getenv("TRACE"))
-    puts(os.str().c_str());
   return ok;
 }
 int main(int c, char** v) {
