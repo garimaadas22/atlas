@@ -81,8 +81,11 @@ def build(args, work, bug):
     exe = work / f"{name}.exe"
     inc.write_text(extract(bug), encoding="utf-8")
     # -fpermissive: Relacy casts a pointer to long, which is 32 bits on Windows.
+    # _FORTIFY_SOURCE (on by default on Ubuntu) aborts on the longjmp calls that
+    # Relacy uses to switch between its simulated threads.
     subprocess.run(
-        [args.cxx, "-std=c++20", "-O2", "-w", "-fpermissive", f'-DDEQUE_INC="{inc.as_posix()}"',
+        [args.cxx, "-std=c++20", "-O2", "-w", "-fpermissive", "-U_FORTIFY_SOURCE",
+         f'-DDEQUE_INC="{inc.as_posix()}"',
          f"-I{args.relacy}", str(HERE / "deque_model.cpp"), "-o", str(exe)],
         check=True,
     )
