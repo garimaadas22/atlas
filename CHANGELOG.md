@@ -4,6 +4,9 @@ All notable changes to Atlas are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- A model check of the work-stealing deque with Relacy, which also confirms that planted bugs are caught. See `tests/model/README.md` for what it covers and what it does not.
+
 ## [0.2.0] — 2026-12-23
 
 ### Added
