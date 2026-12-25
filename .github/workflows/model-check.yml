@@ -1,0 +1,30 @@
+name: Model check
+
+# Checks the work-stealing deque with the Relacy model checker, and checks
+# that planted bugs are still caught. See tests/model/README.md.
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/runtime/**", "tests/model/**", ".github/workflows/model-check.yml"]
+  pull_request:
+    paths: ["src/runtime/**", "tests/model/**", ".github/workflows/model-check.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  relacy:
+    name: Deque (Relacy)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch Relacy at a fixed commit
+        run: |
+          git init -q "$RUNNER_TEMP/relacy"
+          cd "$RUNNER_TEMP/relacy"
+          git fetch -q --depth 1 https://github.com/dvyukov/relacy 8fa4178d8c1c4106cd941d17da1e26b2cc9e377b
+          git checkout -q FETCH_HEAD
+      - run: python3 tests/model/run_model_check.py --relacy "$RUNNER_TEMP/relacy" --jobs 4

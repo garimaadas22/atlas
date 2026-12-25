@@ -31,7 +31,7 @@ After the fix, 372 of 372 tests passed on Windows with GCC (examples and benchma
 
 ## Remaining risks
 
-- **No exhaustive checking.** ThreadSanitizer and the stress tests cover only the interleavings that happened. A clean run is not proof. Checking the deque with a tool such as GenMC is the most useful next step.
+- **Only the deque is model-checked, and only in small cases.** Since this audit, `tests/model/` checks the deque with Relacy: four small scenarios, every execution with at most 3 forced context switches, and no violation found. Two of 11 planted ordering bugs are not caught, so this is evidence and not proof. For everything else, ThreadSanitizer and the stress tests cover only the interleavings that happened.
 - **Limited ARM coverage.** ARM has a weaker memory model than x86. The deque has not had a dedicated long stress run on ARM Linux.
 - **Memory is held.** Arrays replaced by growth are freed only when the pool is destroyed. Their total size is less than that of the current array.
 - **Allocation failure elsewhere.** The new tests cover queue growth only, not every allocation in the library.
