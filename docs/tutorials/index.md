@@ -11,4 +11,6 @@ Each tutorial is built around a runnable example in `examples/`. Every example i
 | [Profiling](profiling.md) | `examples/advanced/profiled_pipeline.cpp` |
 | [Benchmarking with AtlasBench](benchmarking.md) | `atlas-bench` |
 
-Include everything with `#include <atlas/atlas.hpp>`, or individual modules (`<atlas/runtime.hpp>`, `<atlas/compute.hpp>`, …).
+| [Your first `parallel_for`](first-parallel-for.md) | `examples/runtime/first_parallel_for.cpp` |
+
+Include everything with `#include <atlas/atlas.hpp>`, or individual modules (`<atlas/runtime.hpp>`, `<atlas/compute.hpp>`, ...).
