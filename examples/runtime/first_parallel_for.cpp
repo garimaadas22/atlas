@@ -20,16 +20,13 @@ int main() {
     ThreadPool pool({.num_threads = threads});
     const ExecutionPolicy policy(pool, {.schedule = Schedule::dynamic, .grain = 64});
 
-    parallel_for(policy, 0, n, [&](std::size_t i) {
-      data[i] = static_cast<double>(i % 100) * 0.5;
-    });
+    parallel_for(policy, 0, n,
+                 [&](std::size_t i) { data[i] = static_cast<double>(i % 100) * 0.5; });
 
     const double sum = parallel_reduce(
         policy, 0, n, 0.0,
         [&](std::size_t b, std::size_t e, double acc) {
-          for (std::size_t i = b; i < e; ++i) {
-            acc += data[i];
-          }
+          for (std::size_t i = b; i < e; ++i) { acc += data[i]; }
           return acc;
         },
         std::plus<>{});
@@ -40,8 +37,8 @@ int main() {
       reference_sum = sum;
       has_reference = true;
     } else if (sum != reference_sum) {
-      std::cerr << "Mismatch for threads=" << threads << ": got " << sum
-                << ", expected " << reference_sum << '\n';
+      std::cerr << "Mismatch for threads=" << threads << ": got " << sum << ", expected "
+                << reference_sum << '\n';
       return 1;
     }
 
